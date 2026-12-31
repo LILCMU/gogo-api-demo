@@ -350,8 +350,6 @@ export default {
   color: var(--muted);
 }
 
-/*? native number/text inputs had no sizing at all — ~22px tall, under the
-    36px tablet hit-target floor */
 .field__input--n { width: 96px; font-variant-numeric: tabular-nums; }
 
 .bytes-note {
