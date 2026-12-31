@@ -224,6 +224,19 @@ CLI 5.0.9 pins `babel-loader@8.2.2`, which hashes with md4 in `lib/cache.js`. we
 fixed its own md4 use, so the OpenSSL 3 failure survives the CLI upgrade and reappears
 from inside a thread-loader worker — a stack trace that names webpack, not babel-loader.
 
+The other `overrides` entries are security floors. Vue CLI 5.0.9 is the latest release and
+holds these packages below their patched majors, so `npm audit fix` cannot reach them:
+
+- `webpack-dev-server` 5 works because `serve` already passes v5-shaped options.
+- `css-select` and `htmlparser2` are ESM-only at the patched versions and are loaded with
+  `require()`, which needs Node 20.19+ or 22.12+. Older versions fail in `build`, not `serve`.
+- npm keeps an already-locked nested copy when an override is added. Check with
+  `npm ls <package>`; if it says `invalid`, delete that entry from the lockfile and reinstall.
+
+Two sets of alerts have no patched release on this stack. `html-minifier-terser` only
+minifies our own `public/index.html` at build time. `vue` needs Vue 3; the flagged
+`parseHTML` is in the template compiler, which the runtime-only build leaves out.
+
 Do not add `"type": "module"` to `package.json` to silence the test runner's warning —
 it would switch `vue.config.js` and `babel.config.js` to ESM and break the build.
 
@@ -250,8 +263,8 @@ guard above it untouched.
 
 **Vue 2's array-index reactivity caveat does not apply to `v-model`.** `v-model` bound
 to a member expression compiles to `$set(arr, i, value)`, which is reactive. The caveat
-is about imperative `this.arr[i] = x`. Verify against the installed
-`vue-template-compiler` before "fixing" this.
+is about imperative `this.arr[i] = x`. Verify against `vue/compiler-sfc` before
+"fixing" this.
 
 **A Vuex action receives `context` first, payload second.** Writing
 `connect({ prompt })` instead of `connect(context, { prompt })` silently destructures

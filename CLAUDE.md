@@ -82,7 +82,7 @@ what the code says, no AI-generated filler. Terse and correct beats thorough and
 ## Commands
 
 ```bash
-npm install        # Node 20+; developed on Node 24 LTS
+npm install        # Node 20.19+ or 22.12+; developed on Node 24 LTS
 npm run serve      # dev server with hot reload
 npm run build      # production build to dist/
 npm test           # node --test over src/**/*.test.mjs
@@ -93,7 +93,7 @@ npm run lint       # eslint over src/, .js/.mjs/.vue
 
 "Verify" here means `npm test` and `npm run lint`, plus `npm run serve` and a browser for anything view-facing — or at minimum a build, which does catch syntax and import errors.
 
-No `NODE_OPTIONS` workaround is needed on modern Node. The `overrides` entry pinning `babel-loader` to `^8.4.1` is load-bearing: Vue CLI 5.0.9 pins `babel-loader@8.2.2`, whose `lib/cache.js` hashes with md4, which OpenSSL 3 removed — dropping the override reinstates `ERR_OSSL_EVP_UNSUPPORTED` at build time.
+No `NODE_OPTIONS` workaround is needed on modern Node. The `overrides` entry pinning `babel-loader` to `^8.4.1` is load-bearing: Vue CLI 5.0.9 pins `babel-loader@8.2.2`, whose `lib/cache.js` hashes with md4, which OpenSSL 3 removed — dropping the override reinstates `ERR_OSSL_EVP_UNSUPPORTED` at build time. The other `overrides` entries are security floors for packages Vue CLI 5 holds back; see the knowledge file before dropping one.
 
 WebHID requires Chromium (Chrome/Edge), a secure context, and a user gesture for `requestDevice()`. Nothing device-facing can be exercised without a physical GoGo Board.
 
