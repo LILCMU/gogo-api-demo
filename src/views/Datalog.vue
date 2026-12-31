@@ -43,14 +43,16 @@
          input's aria-describedby target, so it cannot float off on its own -->
     <div class="datapicker">
       <label for="datalog-date-offset" class="datapicker__label">Date offset</label>
-      <date-picker
+      <input
+        id="datalog-date-offset"
+        class="field__input datapicker__input"
+        type="datetime-local"
+        step="1"
+        max="9999-12-31T23:59:59"
         v-model="dateTimeOffset"
-        type="datetime"
-        placeholder="select offset timestamp"
-        value-type="timestamp"
-        :input-attr="{ id: 'datalog-date-offset', 'aria-describedby': 'datalog-date-offset-help' }"
+        aria-describedby="datalog-date-offset-help"
         @change="onSelectedDate()"
-      ></date-picker>
+      />
       <!--? datalog timestamps come from the board's clock, real wall-clock time
            only after an RTC/NTP sync — an unsynced board logs from 1970, and
            this offset is a display-only correction for that -->
@@ -72,9 +74,7 @@
         </li>
       </ol>
 
-      <div class="progress-bar">
-        <progress-bar size="medium" :bar-color="progressBarColor" :val="percentage" />
-      </div>
+      <progress class="progress-bar" max="100" :value="percentage" aria-label="Sync progress"></progress>
     </template>
 
     <p class="action-message" :class="{ 'is-error': actionFailed }" aria-live="polite">{{ actionMessage }}</p>
@@ -146,9 +146,6 @@ import {
 import DatalogChart from "@/components/Chart.vue";
 import ByteDump from "@/components/ByteDump.vue";
 import { trimFrame, LEGEND_LABELS } from "@/utils/wireFrame";
-import ProgressBar from "vue-simple-progress";
-import DatePicker from "vue2-datepicker";
-import "vue2-datepicker/index.css";
 import boardAction from "@/mixins/boardAction";
 import GuideLink from "@/components/GuideLink.vue";
 
@@ -178,8 +175,6 @@ export default {
   components: {
     DatalogChart,
     ByteDump,
-    ProgressBar,
-    DatePicker,
     GuideLink,
   },
   mixins: [boardAction],
@@ -198,8 +193,7 @@ export default {
       //? every type-20 frame of the last sync, kept for the wire view below
       syncPackets: [],
       showAllSyncPackets: false,
-      dateTimeOffset: null,
-      progressBarColor: "#a5d442", //? --gogo-green
+      dateTimeOffset: "",
     };
   },
   computed: {
@@ -288,7 +282,7 @@ export default {
     //* derives a shifted series from the untouched parsed records so
     //* picking a date offset twice does not compound on the live series
     offsetSeries() {
-      const offset = this.dateTimeOffset || 0;
+      const offset = this.dateTimeOffset ? new Date(this.dateTimeOffset).getTime() : 0;
       return this.datalogRecords.map((field) => ({
         ...field,
         data: field.data.map(([timestamp, value]) => [timestamp + offset, value]),
@@ -479,6 +473,8 @@ export default {
   color: var(--muted);
 }
 
+.datapicker__input { width: auto; }
+
 .datapicker__help {
   max-width: 62ch;
   margin: 2px 0 0;
@@ -487,8 +483,15 @@ export default {
 }
 
 .progress-bar {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 8px;
   margin: var(--space-3) 0 var(--space-5);
 }
+
+.progress-bar::-webkit-progress-bar { background: var(--sunk-bg); }
+.progress-bar::-webkit-progress-value { background: var(--gogo-green); transition: width 0.5s ease; }
 
 /*? the transfer is three separate packet exchanges — showing which one is
     running turns a stalled bar into a diagnosable state */

@@ -455,7 +455,7 @@ input[type="range"]:disabled::-moz-range-track { background: var(--inactive-cont
 input[type="range"]:disabled::-moz-range-thumb { background: var(--inactive-control); }
 
 @media (prefers-reduced-motion: reduce) {
-  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  *, ::-webkit-progress-value { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
 
 @media (max-width: 940px) {
@@ -468,4 +468,19 @@ input[type="range"]:disabled::-moz-range-thumb { background: var(--inactive-cont
   .tile-grid { grid-template-columns: 1fr; }
   .control-row { flex-wrap: wrap; }
 }
+
+.field__input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 38px;
+  padding: 6px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--gogo-ink);
+  background: var(--card-bg);
+  border: 2px solid var(--hairline);
+  border-radius: var(--radius-inner);
+}
+
+.field__input:focus-visible { outline: none; border-color: var(--gogo-blue); box-shadow: var(--glow-blue); }
 </style>

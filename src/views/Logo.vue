@@ -485,10 +485,18 @@ export default {
         board_version: this.report.board.hardwareId,
       };
 
-      this.$http
-        .post(compilerUrl, sendingData, { emulateJSON: true })
+      fetch(compilerUrl, { method: "POST", body: new URLSearchParams(sendingData) })
+        .then(async (response) => {
+          if (!response.ok) throw new Error("compiler answered " + response.status);
+          const text = await response.text();
+          try {
+            return JSON.parse(text);
+          } catch (error) {
+            return null;
+          }
+        })
         .then(
-          (response) => {
+          (body) => {
             //? the compiler returns HTTP 200 for a syntax error too, with
             //? result: false and the error in message — so branch on result,
             //? never on whether data happens to be non-empty
@@ -496,8 +504,6 @@ export default {
             //*  (gogo-code/src/services/deviceControl.js:1215): result first,
             //*  then the bytecode-length limit, then download — deliberately
             //*  matched rather than arrived at independently
-            const body = response.data;
-
             if (!body || !body.result) {
               this.compiledOpcodes = null;
               this.compileError = (body && body.message) || null;
