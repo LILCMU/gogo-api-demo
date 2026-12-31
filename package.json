@@ -11,7 +11,7 @@
   "dependencies": {
     "codemirror": "^5.65.21",
     "core-js": "^3.6.5",
-    "highcharts": "^9.1.1",
+    "highcharts": "^11.4.9",
     "highcharts-vue": "^1.4.0",
     "vue": "^2.6.11",
     "vue-codemirror": "^4.0.6",
