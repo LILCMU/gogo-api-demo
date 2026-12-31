@@ -33,8 +33,6 @@ jobs:
 
       - run: npm test
 
-      # publicPath is /gogo-api-demo/ only when NODE_ENV=production, which
-      # vue-cli-service build sets itself — do not override it here
       - run: npm run build
 
       - uses: actions/configure-pages@v6

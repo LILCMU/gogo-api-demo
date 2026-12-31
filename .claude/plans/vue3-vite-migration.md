@@ -64,22 +64,22 @@ PR 1 branches from `develop`. PR 2 needs PR 1.
 
 ### PR 2: move to Vue 3 and Vite
 
-- [ ] Files: `package.json`, lockfile, `vite.config.mjs`, `index.html` (moved from
+- [x] Files: `package.json`, lockfile, `vite.config.mjs`, `index.html` (moved from
       `public/`), `.eslintrc.js`, `src/main.js`, `src/router/index.js`, `src/store/index.js`,
       `App.vue`, `AppHeader.vue`, `ByteMap.vue`, `CodeEditor.vue`, `Control.vue`,
       `Reference.vue`, the comment in `deploy.yml`
-- [ ] Delete `vue.config.js`, `babel.config.js`, `.browserslistrc` and every override
-- [ ] Keep `npm run serve` and `npm run build`, output in `dist/`, base path `/gogo-api-demo/`
-- [ ] Fix the two regressions above
-- [ ] Router 4 names: `el`, `top` and `left` in `scrollBehavior`, or guide links stop
+- [x] Delete `vue.config.js`, `babel.config.js`, `.browserslistrc` and every override
+- [x] Keep `npm run serve` and `npm run build`, output in `dist/`, base path `/gogo-api-demo/`
+- [x] Fix the two regressions above
+- [x] Router 4 names: `el`, `top` and `left` in `scrollBehavior`, or guide links stop
       scrolling without an error; `/:pathMatch(.*)*` for the catch-all
-- [ ] Set Vite's `base` for builds only, so the dev server stays at `/`
-- [ ] Update `README.md`, `CLAUDE.md` and the architecture knowledge file
-- [ ] Unit: lint, tests, build on Node 24
-- [ ] Live: compare every page with `develop` using the simulated board, including a deep
+- [x] Set Vite's `base` for builds only, so the dev server stays at `/`
+- [x] Update `README.md`, `CLAUDE.md` and the architecture knowledge file
+- [x] Unit: lint, tests, build on Node 24
+- [x] Live: compare every page with `develop` using the simulated board, including a deep
       link through `404.html`, a `#section` link and an unknown URL
-- [ ] Alerts: `npm audit` reports 0 and none of the 88 alert ranges match the lockfile
-- [ ] Size: total gzipped JavaScript is at most 315 KB. Before PR 1 it was 285 KB, after
+- [x] Alerts: `npm audit` reports 0 and none of the 88 alert ranges match the lockfile
+- [x] Size: total gzipped JavaScript is at most 315 KB. Before PR 1 it was 285 KB, after
       PR 1 260 KB, and the throwaway port was 307 KB.
 
 ### Before the release to `master`

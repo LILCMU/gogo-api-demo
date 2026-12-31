@@ -113,7 +113,7 @@ Pushing to `master` deploys. `.github/workflows/deploy.yml` runs lint, tests and
 
 There is no deploy script to run locally, and nothing pushes to the `gh-pages` branch any more; Pages serves the workflow's artifact directly.
 
-No `NODE_OPTIONS` workaround is needed. The toolchain is Vue CLI 5 on webpack 5; `babel-loader` is pinned past 8.2.2 via an `overrides` entry because that version hashes with md4, which OpenSSL 3 removed. The other `overrides` entries replace dependencies that Vue CLI pins to versions with known vulnerabilities.
+The toolchain is Vite with Vue 3.
 
 Live demo: https://lilcmu.github.io/gogo-api-demo
 

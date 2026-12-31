@@ -49,8 +49,8 @@
       <guide-link to="/reference/protocol#motors">Why the scales differ</guide-link>
     </div>
     <div class="control-rows">
-      <template v-for="i in 4">
-        <div class="control-row" :key="'motor' + i">
+      <template v-for="i in 4" :key="i">
+        <div class="control-row">
           <span class="control-row__name">Motor {{ i }}</span>
           <button class="btn" :disabled="!isBoardReady" :title="actionHint" @click="motor(i, true)">On</button>
           <button class="btn" :disabled="!isBoardReady" :title="actionHint" @click="motor(i, false)">Off</button>
@@ -60,7 +60,7 @@
             <strong class="board-state__value">{{ motorState(i) }}</strong>
           </span>
         </div>
-        <div v-if="isLastSent('motor', i)" :key="'motor-frame' + i" class="row-frame">
+        <div v-if="isLastSent('motor', i)" class="row-frame">
           <p class="row-frame__note">
             {{ sentNote }}
             <guide-link to="/reference/protocol#frame">How a frame is laid out</guide-link>
@@ -80,8 +80,8 @@
       <guide-link to="/reference/protocol#servos">Angle is two bytes</guide-link>
     </div>
     <div class="control-rows">
-      <template v-for="i in 4">
-        <div class="control-row" :key="'servo' + i">
+      <template v-for="i in 4" :key="i">
+        <div class="control-row">
           <span class="control-row__name">Servo {{ i }}</span>
           <input type="range" min="0" max="180" v-model.number="angles[i - 1]"
                  :aria-label="'Servo ' + i + ' angle'"
@@ -92,7 +92,7 @@
             <strong class="board-state__value">{{ report.servos.angles[i - 1] }}&deg;</strong>
           </span>
         </div>
-        <div v-if="isLastSent('servo', i)" :key="'servo-frame' + i" class="row-frame">
+        <div v-if="isLastSent('servo', i)" class="row-frame">
           <p class="row-frame__note">
             {{ sentNote }}
             <guide-link to="/reference/protocol#frame">How a frame is laid out</guide-link>
@@ -112,8 +112,8 @@
       <guide-link to="/reference/protocol#relays">Why the scales differ</guide-link>
     </div>
     <div class="control-rows">
-      <template v-for="i in 4">
-        <div class="control-row" :key="'relay' + i">
+      <template v-for="i in 4" :key="i">
+        <div class="control-row">
           <span class="control-row__name">Relay {{ i }}</span>
           <input type="range" min="0" max="100" v-model.number="relayPower[i - 1]"
                  :aria-label="'Relay ' + i + ' power'"
@@ -124,7 +124,7 @@
             <strong class="board-state__value">{{ report.relays.power[i - 1] }}%</strong>
           </span>
         </div>
-        <div v-if="isLastSent('relay', i)" :key="'relay-frame' + i" class="row-frame">
+        <div v-if="isLastSent('relay', i)" class="row-frame">
           <p class="row-frame__note">
             {{ sentNote }}
             <guide-link to="/reference/protocol#frame">How a frame is laid out</guide-link>
