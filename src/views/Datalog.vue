@@ -43,14 +43,15 @@
          input's aria-describedby target, so it cannot float off on its own -->
     <div class="datapicker">
       <label for="datalog-date-offset" class="datapicker__label">Date offset</label>
-      <date-picker
+      <input
+        id="datalog-date-offset"
+        class="field__input datapicker__input"
+        type="datetime-local"
+        step="1"
         v-model="dateTimeOffset"
-        type="datetime"
-        placeholder="select offset timestamp"
-        value-type="timestamp"
-        :input-attr="{ id: 'datalog-date-offset', 'aria-describedby': 'datalog-date-offset-help' }"
+        aria-describedby="datalog-date-offset-help"
         @change="onSelectedDate()"
-      ></date-picker>
+      />
       <!--? datalog timestamps come from the board's clock, real wall-clock time
            only after an RTC/NTP sync — an unsynced board logs from 1970, and
            this offset is a display-only correction for that -->
@@ -147,8 +148,6 @@ import DatalogChart from "@/components/Chart.vue";
 import ByteDump from "@/components/ByteDump.vue";
 import { trimFrame, LEGEND_LABELS } from "@/utils/wireFrame";
 import ProgressBar from "vue-simple-progress";
-import DatePicker from "vue2-datepicker";
-import "vue2-datepicker/index.css";
 import boardAction from "@/mixins/boardAction";
 import GuideLink from "@/components/GuideLink.vue";
 
@@ -179,7 +178,6 @@ export default {
     DatalogChart,
     ByteDump,
     ProgressBar,
-    DatePicker,
     GuideLink,
   },
   mixins: [boardAction],
@@ -198,7 +196,7 @@ export default {
       //? every type-20 frame of the last sync, kept for the wire view below
       syncPackets: [],
       showAllSyncPackets: false,
-      dateTimeOffset: null,
+      dateTimeOffset: "",
       progressBarColor: "#a5d442", //? --gogo-green
     };
   },
@@ -288,7 +286,7 @@ export default {
     //* derives a shifted series from the untouched parsed records so
     //* picking a date offset twice does not compound on the live series
     offsetSeries() {
-      const offset = this.dateTimeOffset || 0;
+      const offset = this.dateTimeOffset ? new Date(this.dateTimeOffset).getTime() : 0;
       return this.datalogRecords.map((field) => ({
         ...field,
         data: field.data.map(([timestamp, value]) => [timestamp + offset, value]),
@@ -478,6 +476,8 @@ export default {
   text-transform: uppercase;
   color: var(--muted);
 }
+
+.datapicker__input { width: auto; }
 
 .datapicker__help {
   max-width: 62ch;
