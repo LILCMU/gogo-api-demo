@@ -3,10 +3,6 @@
 </template>
 
 <script>
-//? Same editor GoGoCode ships (CodeMirror 5), configured the
-//? same way — mode, theme, line numbers, active line, close brackets — so what
-//? is prototyped here matches what a learner sees in the real webapp.
-//? See gogo-code/src/components/program/elements/ProgramEditor.vue.
 import CodeMirror from "codemirror";
 import "codemirror/lib/codemirror.css";
 import "codemirror/theme/base16-dark.css";

@@ -156,9 +156,8 @@ which meaning applies there.
 
 ## The Logo editor
 
-The editor is CodeMirror 5, configured as GoGoCode
-configures its own (`base16-dark`, line numbers, active line, close brackets),
-so what is prototyped here matches what a learner sees there.
+The editor is CodeMirror 5, the version GoGoCode uses, with the same line numbers,
+active line and close brackets. The dark theme is this app's own.
 
 **GoGoCode's editor highlights nothing, and it is a one-character bug.** It
 passes `mode: 'text/python'`, which is not a registered CodeMirror MIME — only

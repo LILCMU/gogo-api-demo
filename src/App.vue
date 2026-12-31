@@ -469,8 +469,6 @@ input[type="range"]:disabled::-moz-range-thumb { background: var(--inactive-cont
   .control-row { flex-wrap: wrap; }
 }
 
-/*? native number/text inputs had no sizing at all — ~22px tall, under the
-    36px tablet hit-target floor */
 .field__input {
   box-sizing: border-box;
   width: 100%;
