@@ -97,7 +97,7 @@ No `NODE_OPTIONS` workaround is needed on modern Node. The `overrides` entry pin
 
 WebHID requires Chromium (Chrome/Edge), a secure context, and a user gesture for `requestDevice()`. Nothing device-facing can be exercised without a physical GoGo Board.
 
-`vue-codemirror@4` / `codemirror@5` back the Logo editor — the same pair GoGoCode uses. The Logo mode is ours (`src/components/logoMode.js`); GoGoCode's `mode: 'text/python'` is not a registered MIME and silently highlights nothing.
+`codemirror@5` backs the Logo editor, the version GoGoCode uses, wrapped by `src/components/CodeEditor.vue`. The Logo mode is ours (`src/components/logoMode.js`); GoGoCode's `mode: 'text/python'` is not a registered MIME and silently highlights nothing.
 
 **Do not regenerate `logoMode.js`'s word sets from the compiler's `reserved` table.** They are that table minus roughly seventy words the board does not actually run — commands that halt the VM with no error, stubs that do nothing, and port aliases that read the wrong registers. Regenerating would silently put every one of them back. The exclusions and the evidence for each are in `.claude/knowledges/logo-language.md`; `src/reference/logo.test.mjs` is the regression guard. A near-identical copy of this file lives in GoGoCode (`src/services/logoMode.js`) and the two drift.
 

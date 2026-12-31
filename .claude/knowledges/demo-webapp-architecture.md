@@ -156,7 +156,7 @@ which meaning applies there.
 
 ## The Logo editor
 
-The editor is `vue-codemirror@4` / CodeMirror 5, configured as GoGoCode
+The editor is CodeMirror 5, configured as GoGoCode
 configures its own (`base16-dark`, line numbers, active line, close brackets),
 so what is prototyped here matches what a learner sees there.
 

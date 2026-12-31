@@ -1,18 +1,13 @@
 <template>
-  <codemirror
-    class="editor"
-    :value="value"
-    :options="options"
-    @input="onInput"
-  />
+  <div ref="host" class="editor"></div>
 </template>
 
 <script>
-//? Same editor GoGoCode ships (vue-codemirror 4 / CodeMirror 5), configured the
+//? Same editor GoGoCode ships (CodeMirror 5), configured the
 //? same way — mode, theme, line numbers, active line, close brackets — so what
 //? is prototyped here matches what a learner sees in the real webapp.
 //? See gogo-code/src/components/program/elements/ProgramEditor.vue.
-import { codemirror } from "vue-codemirror";
+import CodeMirror from "codemirror";
 import "codemirror/lib/codemirror.css";
 import "codemirror/theme/base16-dark.css";
 //? a real Logo mode, keyed off the compiler's own reserved table — see
@@ -26,7 +21,6 @@ import "codemirror/addon/display/placeholder.js";
 
 export default {
   name: "CodeEditor",
-  components: { codemirror },
   props: {
     value: { type: String, default: "" },
     mode: { type: String, default: "text/x-logo" },
@@ -47,10 +41,17 @@ export default {
       };
     },
   },
-  methods: {
-    onInput: function (value) {
-      this.$emit("input", value);
+  watch: {
+    value: function (value) {
+      if (value !== this.editor.getValue()) this.editor.setValue(value);
     },
+    options: function (options) {
+      Object.keys(options).forEach((key) => this.editor.setOption(key, options[key]));
+    },
+  },
+  mounted: function () {
+    this.editor = CodeMirror(this.$refs.host, { ...this.options, value: this.value });
+    this.editor.on("change", (editor) => this.$emit("input", editor.getValue()));
   },
 };
 </script>
