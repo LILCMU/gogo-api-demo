@@ -371,11 +371,7 @@ export default {
           this.lookupTable
         )
         this.datalogRecords = this.splitRecordsToChartSeries(records)
-        this.$nextTick(() => {
-          if (this.$refs.datalogChart) {
-            this.$refs.datalogChart.chartOptions.series = this.datalogRecords
-          }
-        })
+        this.$nextTick(this.updateRenderGraph)
         this.syncStage = 3
         this.reportAction('Loaded ' + records.length + ' records.')
         this.finishSync()
