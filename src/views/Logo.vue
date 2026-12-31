@@ -486,9 +486,14 @@ export default {
       };
 
       fetch(compilerUrl, { method: "POST", body: new URLSearchParams(sendingData) })
-        .then((response) => {
+        .then(async (response) => {
           if (!response.ok) throw new Error("compiler answered " + response.status);
-          return response.json().catch(() => null);
+          const text = await response.text();
+          try {
+            return JSON.parse(text);
+          } catch (error) {
+            return null;
+          }
         })
         .then(
           (body) => {
