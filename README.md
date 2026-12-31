@@ -94,7 +94,7 @@ The same material in markdown, in this repo — authoritative, and what `src/ref
 ## Requirements
 
 - **Chromium-based browser** — WebHID is not in Firefox or Safari
-- **Node 20.19 or newer** — developed and verified on Node 24 LTS
+- **Node 20.19+ or 22.12+** — developed and verified on Node 24 LTS
 - A GoGo Board over USB for anything device-facing
 
 ## Setup

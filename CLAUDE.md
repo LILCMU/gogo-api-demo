@@ -82,7 +82,7 @@ what the code says, no AI-generated filler. Terse and correct beats thorough and
 ## Commands
 
 ```bash
-npm install        # Node 20.19+; developed on Node 24 LTS
+npm install        # Node 20.19+ or 22.12+; developed on Node 24 LTS
 npm run serve      # dev server with hot reload
 npm run build      # production build to dist/
 npm test           # node --test over src/**/*.test.mjs
