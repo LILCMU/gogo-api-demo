@@ -350,23 +350,7 @@ export default {
   color: var(--muted);
 }
 
-/*? native number/text inputs had no sizing at all — ~22px tall, under the
-    36px tablet hit-target floor */
-.field__input {
-  box-sizing: border-box;
-  width: 100%;
-  height: 38px;
-  padding: 6px 12px;
-  font-size: 14px;
-  font-family: inherit;
-  color: var(--gogo-ink);
-  background: var(--card-bg);
-  border: 2px solid var(--hairline);
-  border-radius: var(--radius-inner);
-}
-
 .field__input--n { width: 96px; font-variant-numeric: tabular-nums; }
-.field__input:focus-visible { outline: none; border-color: var(--gogo-blue); box-shadow: var(--glow-blue); }
 
 .bytes-note {
   margin: 8px 0 0;

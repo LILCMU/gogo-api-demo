@@ -17,11 +17,11 @@
     </div>
 
     <dl class="bytemap__key">
-      <template v-for="region in toned">
-        <dt :key="region.from + '-t'" :class="'bytemap__swatch bytemap__swatch--' + region.tone">
+      <template v-for="region in toned" :key="region.from">
+        <dt :class="'bytemap__swatch bytemap__swatch--' + region.tone">
           {{ region.from === region.to ? region.from : region.from + "–" + region.to }}
         </dt>
-        <dd :key="region.from + '-d'">
+        <dd>
           {{ region.label }}<span v-if="region.note" class="bytemap__note">{{ region.note }}</span>
         </dd>
       </template>
