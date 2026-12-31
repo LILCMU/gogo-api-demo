@@ -8,10 +8,10 @@ changed, so a project that copied the device service is unaffected.
 ### Breaking
 
 - **The app runs on Vue 3.** Code copied into a Vue 2 project, GoGoCode included,
-  needs two edits. In `CodeEditor.vue`, rename `modelValue` to `value` and
-  `update:modelValue` to `input`. Without that, typing never reaches the page and
-  Compile sends the wrong program, with no error. In the pages, move each `:key` on
-  `<template v-for>` to the elements inside it.
+  needs two edits. In `CodeEditor.vue`, rename `update:modelValue` to
+  `input`, then `modelValue` to `value`. Without that, typing never reaches the page
+  and Compile sends the wrong program, with no error. Then move each `:key` on
+  `<template v-for>` to the elements inside it, with a different key for each one.
 - **Vite 8 replaces Vue CLI 5 and webpack.** The npm scripts, `dist/` and the site
   address are the same. The dev server moves from port 8080 to 5173, and Chrome
   grants board access per address, so pair the board once more.
