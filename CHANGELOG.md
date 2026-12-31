@@ -7,9 +7,11 @@ changed, so a project that copied the device service is unaffected.
 
 ### Breaking
 
-- **The app runs on Vue 3.** A page copied into a Vue 2 project, GoGoCode
-  included, needs small edits: Vue 2 rejects a `:key` on `<template v-for>`, and
-  Vue 3 requires it there.
+- **The app runs on Vue 3.** Code copied into a Vue 2 project, GoGoCode included,
+  needs two edits. In `CodeEditor.vue`, rename `modelValue` to `value` and
+  `update:modelValue` to `input`. Without that, typing never reaches the page and
+  Compile sends the wrong program, with no error. In the pages, move each `:key` on
+  `<template v-for>` to the elements inside it.
 - **Vite 8 replaces Vue CLI 5 and webpack.** The npm scripts, `dist/` and the site
   address are the same. The dev server moves from port 8080 to 5173, and Chrome
   grants board access per address, so pair the board once more.
@@ -22,6 +24,7 @@ changed, so a project that copied the device service is unaffected.
   slightly different, and some exported CSV rows gain a trailing comma.
 - Screen readers announce the datalog sync progress.
 - The Logo editor drives CodeMirror 5 directly, without `vue-codemirror`.
+- The live site no longer ships source maps.
 
 ### Fixed
 
@@ -30,7 +33,7 @@ changed, so a project that copied the device service is unaffected.
 ### Security
 
 - Cleared all 88 open Dependabot alerts, and `npm audit` reports 0. The app needs
-  176 npm packages, down from 1002, and no `overrides`.
+  176 npm packages, down from 952, and no `overrides`.
 
 ### Notes
 

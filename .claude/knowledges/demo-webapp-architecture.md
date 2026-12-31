@@ -220,8 +220,10 @@ not by any automated test — see the hardware section in CLAUDE.md for what was
 The toolchain is Vite with Vue 3, and needs no npm `overrides`. It replaced Vue CLI 5,
 whose pinned dependencies had security alerts with no patched release.
 
-GoGoCode is still on Vue 2.7. `src/gogo/` copies across unchanged, but a view needs edits:
-Vue 2 rejects a `:key` on `<template v-for>`, and Vue 3 requires it there.
+GoGoCode is still on Vue 2.7. `src/gogo/` copies across unchanged, but other code needs
+two edits. `CodeEditor.vue` must use `value` / `input` instead of `modelValue` /
+`update:modelValue`; on Vue 2 the wrong names connect nothing, so Compile sends the wrong
+program with no error. Each `:key` on `<template v-for>` moves to the elements inside it.
 
 Do not add `"type": "module"` to `package.json` to silence the test runner's warning —
 it would switch `.eslintrc.js` to ESM and break lint.
