@@ -1,5 +1,42 @@
 # Changelog
 
+## 3.0.0
+
+Vue 3 and Vite, which clears every open security alert. Nothing in `src/gogo/`
+changed, so a project that copied the device service is unaffected.
+
+### Breaking
+
+- **The app runs on Vue 3.** A page copied into a Vue 2 project, GoGoCode
+  included, needs small edits: Vue 2 rejects a `:key` on `<template v-for>`, and
+  Vue 3 requires it there.
+- **Vite 8 replaces Vue CLI 5 and webpack.** The npm scripts, `dist/` and the site
+  address are the same. The dev server moves from port 8080 to 5173, and Chrome
+  grants board access per address, so pair the board once more.
+- **Node 20.19+ or 22.12+** is required. npm warns on anything older.
+
+### Changed
+
+- The Datalog date offset uses the browser's own date and time input.
+- The Datalog chart moves to Highcharts 11. Its default fonts and axis lines look
+  slightly different, and some exported CSV rows gain a trailing comma.
+- Screen readers announce the datalog sync progress.
+- The Logo editor drives CodeMirror 5 directly, without `vue-codemirror`.
+
+### Fixed
+
+- With reduced motion on, line numbers in the Logo editor covered the code.
+
+### Security
+
+- Cleared all 88 open Dependabot alerts, and `npm audit` reports 0. The app needs
+  176 npm packages, down from 1002, and no `overrides`.
+
+### Notes
+
+Checked in Chromium with a simulated board, against the previous build. Not yet run
+against a physical board.
+
 ## 2.3.1
 
 Two view-layer consistency fixes. Nothing in `src/gogo/` changed, so a project
