@@ -8,6 +8,10 @@ export default defineConfig(({ command }) => ({
   build: { target: 'chrome89' },
   plugins: [vue()],
   resolve: {
-    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+    alias: [
+      { find: '@', replacement: fileURLToPath(new URL('./src', import.meta.url)) },
+      //? highcharts-vue loads Vue through require(), which would bundle the template compiler
+      { find: /^vue$/, replacement: 'vue/dist/vue.runtime.esm-bundler.js' },
+    ],
   },
 }))
