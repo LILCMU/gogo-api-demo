@@ -73,9 +73,7 @@
         </li>
       </ol>
 
-      <div class="progress-bar">
-        <progress-bar size="medium" :bar-color="progressBarColor" :val="percentage" />
-      </div>
+      <progress class="progress-bar" max="100" :value="percentage" aria-label="Sync progress"></progress>
     </template>
 
     <p class="action-message" :class="{ 'is-error': actionFailed }" aria-live="polite">{{ actionMessage }}</p>
@@ -147,7 +145,6 @@ import {
 import DatalogChart from "@/components/Chart.vue";
 import ByteDump from "@/components/ByteDump.vue";
 import { trimFrame, LEGEND_LABELS } from "@/utils/wireFrame";
-import ProgressBar from "vue-simple-progress";
 import boardAction from "@/mixins/boardAction";
 import GuideLink from "@/components/GuideLink.vue";
 
@@ -177,7 +174,6 @@ export default {
   components: {
     DatalogChart,
     ByteDump,
-    ProgressBar,
     GuideLink,
   },
   mixins: [boardAction],
@@ -197,7 +193,6 @@ export default {
       syncPackets: [],
       showAllSyncPackets: false,
       dateTimeOffset: "",
-      progressBarColor: "#a5d442", //? --gogo-green
     };
   },
   computed: {
@@ -487,8 +482,15 @@ export default {
 }
 
 .progress-bar {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 8px;
   margin: var(--space-3) 0 var(--space-5);
 }
+
+.progress-bar::-webkit-progress-bar { background: var(--sunk-bg); }
+.progress-bar::-webkit-progress-value { background: var(--gogo-green); transition: width 0.5s ease; }
 
 /*? the transfer is three separate packet exchanges — showing which one is
     running turns a stalled bar into a diagnosable state */
