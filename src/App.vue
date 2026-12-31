@@ -1,11 +1,9 @@
 <template>
-  <div id="app">
-    <a class="skip-link" href="#main">Skip to content</a>
-    <app-header />
-    <main id="main">
-      <router-view />
-    </main>
-  </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <app-header />
+  <main id="main">
+    <router-view />
+  </main>
 </template>
 
 <script>

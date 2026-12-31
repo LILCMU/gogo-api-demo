@@ -1,10 +1,7 @@
-import Vue from 'vue'
-import Vuex from 'vuex'
+import { createStore } from 'vuex'
 import gogo from './gogo'
 
-Vue.use(Vuex)
-
-const store = new Vuex.Store(gogo)
+const store = createStore(gogo)
 
 store.dispatch('bindTransport')
 store.dispatch('connect', { prompt: false })

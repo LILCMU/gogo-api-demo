@@ -1,5 +1,4 @@
-import Vue from 'vue'
-import VueRouter from 'vue-router'
+import { createRouter, createWebHistory } from 'vue-router'
 
 import Live from '@/views/Live.vue'
 import Control from '@/views/Control.vue'
@@ -8,11 +7,8 @@ import Logo from '@/views/Logo.vue'
 import Packets from '@/views/Packets.vue'
 import Reference from '@/views/Reference.vue'
 
-Vue.use(VueRouter)
-
-const router = new VueRouter({
-  mode: 'history',
-  base: process.env.BASE_URL,
+const router = createRouter({
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     { path: '/', redirect: '/live' },
     { path: '/live', name: 'Live', component: Live, meta: { title: 'Live' } },
@@ -20,23 +16,29 @@ const router = new VueRouter({
     { path: '/datalog', name: 'Datalog', component: Datalog, meta: { title: 'Datalog' } },
     { path: '/logo', name: 'Logo', component: Logo, meta: { title: 'Logo' } },
     { path: '/packets', name: 'Packets', component: Packets, meta: { title: 'Packets' } },
-    { path: '/reference', redirect: '/reference/protocol' },
+    //? nested so a link to /reference counts as active on all three documents
     {
-      path: '/reference/:doc(protocol|datalog|logo)',
-      name: 'Reference',
-      component: Reference,
-      props: true,
-      meta: { title: 'Reference' },
+      path: '/reference',
+      redirect: '/reference/protocol',
+      children: [
+        {
+          path: ':doc(protocol|datalog|logo)',
+          name: 'Reference',
+          component: Reference,
+          props: true,
+          meta: { title: 'Reference' },
+        },
+      ],
     },
-    { path: '*', redirect: '/live' },
+    { path: '/:pathMatch(.*)*', redirect: '/live' },
   ],
 
   //? guide links carry a hash into a page that is not mounted yet; without this
   //? vue-router leaves the scroll position alone and the deep link does nothing
   scrollBehavior: function (to, from, savedPosition) {
-    if (to.hash) return { selector: to.hash, offset: { x: 0, y: 20 } }
+    if (to.hash) return { el: to.hash, top: 20 }
     if (savedPosition) return savedPosition
-    return { x: 0, y: 0 }
+    return { left: 0, top: 0 }
   },
 })
 

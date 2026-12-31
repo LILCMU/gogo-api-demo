@@ -18,10 +18,11 @@ import "codemirror/addon/display/placeholder.js";
 export default {
   name: "CodeEditor",
   props: {
-    value: { type: String, default: "" },
+    modelValue: { type: String, default: "" },
     mode: { type: String, default: "text/x-logo" },
     placeholder: { type: String, default: "" },
   },
+  emits: ["update:modelValue"],
   computed: {
     options: function () {
       return {
@@ -38,7 +39,7 @@ export default {
     },
   },
   watch: {
-    value: function (value) {
+    modelValue: function (value) {
       if (value !== this.editor.getValue()) this.editor.setValue(value);
     },
     options: function (options) {
@@ -46,8 +47,8 @@ export default {
     },
   },
   mounted: function () {
-    this.editor = CodeMirror(this.$refs.host, { ...this.options, value: this.value });
-    this.editor.on("change", (editor) => this.$emit("input", editor.getValue()));
+    this.editor = CodeMirror(this.$refs.host, { ...this.options, value: this.modelValue });
+    this.editor.on("change", (editor) => this.$emit("update:modelValue", editor.getValue()));
   },
 };
 </script>

@@ -22,9 +22,9 @@
              rides along in the sticky column rather than scrolling away -->
         <p v-if="content.legend" class="reference__toc-title reference__legend-title">Reading a signature</p>
         <dl v-if="content.legend" class="reference__legend">
-          <template v-for="item in content.legend">
-            <dt :key="item.token + '-t'"><code>{{ item.token }}</code></dt>
-            <dd :key="item.token + '-d'">{{ item.means }}</dd>
+          <template v-for="item in content.legend" :key="item.token">
+            <dt><code>{{ item.token }}</code></dt>
+            <dd>{{ item.means }}</dd>
           </template>
         </dl>
       </nav>
@@ -33,27 +33,27 @@
         <section v-for="section in content.sections" :key="section.id" :id="section.id" class="ref-section">
           <h2 class="ref-section__title">{{ section.title }}</h2>
 
-          <template v-for="(block, i) in section.blocks">
-            <p v-if="block.type === 'prose'" :key="i" class="ref-prose">
-              <template v-for="(run, r) in block.runs">
-                <code v-if="run.code" :key="r">{{ run.code }}</code>
-                <strong v-else-if="run.b" :key="r">{{ run.b }}</strong>
+          <template v-for="(block, i) in section.blocks" :key="i">
+            <p v-if="block.type === 'prose'" class="ref-prose">
+              <template v-for="(run, r) in block.runs" :key="r">
+                <code v-if="run.code">{{ run.code }}</code>
+                <strong v-else-if="run.b">{{ run.b }}</strong>
                 <template v-else>{{ run }}</template>
               </template>
             </p>
 
-            <div v-else-if="block.type === 'note'" :key="i" class="ref-note" :class="'ref-note--' + block.tone">
+            <div v-else-if="block.type === 'note'" class="ref-note" :class="'ref-note--' + block.tone">
               <p class="ref-note__title">{{ block.title }}</p>
               <p class="ref-note__body">
-                <template v-for="(run, r) in block.runs">
-                  <code v-if="run.code" :key="r">{{ run.code }}</code>
-                  <strong v-else-if="run.b" :key="r">{{ run.b }}</strong>
+                <template v-for="(run, r) in block.runs" :key="r">
+                  <code v-if="run.code">{{ run.code }}</code>
+                  <strong v-else-if="run.b">{{ run.b }}</strong>
                   <template v-else>{{ run }}</template>
                 </template>
               </p>
             </div>
 
-            <div v-else-if="block.type === 'table'" :key="i" :id="block.id" class="ref-table-wrap">
+            <div v-else-if="block.type === 'table'" :id="block.id" class="ref-table-wrap">
               <table class="ref-table">
                 <thead>
                   <tr>
@@ -74,7 +74,7 @@
               </table>
             </div>
 
-            <div v-else-if="block.type === 'frame'" :key="i" class="ref-frame">
+            <div v-else-if="block.type === 'frame'" class="ref-frame">
               <div
                 v-for="(field, f) in block.fields"
                 :key="f"
@@ -87,24 +87,24 @@
               </div>
             </div>
 
-            <byte-map v-else-if="block.type === 'bytemap'" :key="i" :size="block.size" :regions="block.regions" />
+            <byte-map v-else-if="block.type === 'bytemap'" :size="block.size" :regions="block.regions" />
 
             <!--? a worked program: block.lines rendered verbatim, with an
                  optional caption below -->
-            <div v-else-if="block.type === 'codeblock'" :key="i">
+            <div v-else-if="block.type === 'codeblock'">
               <pre class="bytes">{{ block.lines.join('\n') }}</pre>
               <p v-if="block.caption" class="ref-codeblock__caption">{{ block.caption }}</p>
             </div>
 
-            <ol v-else-if="block.type === 'steps'" :key="i" class="ref-steps">
+            <ol v-else-if="block.type === 'steps'" class="ref-steps">
               <li v-for="(item, s) in block.items" :key="s" class="ref-step">
                 <span class="ref-step__n">{{ s + 1 }}</span>
                 <div>
                   <div class="ref-step__t">{{ item.title }}</div>
                   <div class="ref-step__d">
-                    <template v-for="(run, r) in item.runs">
-                      <code v-if="run.code" :key="r">{{ run.code }}</code>
-                      <strong v-else-if="run.b" :key="r">{{ run.b }}</strong>
+                    <template v-for="(run, r) in item.runs" :key="r">
+                      <code v-if="run.code">{{ run.code }}</code>
+                      <strong v-else-if="run.b">{{ run.b }}</strong>
                       <template v-else>{{ run }}</template>
                     </template>
                   </div>
