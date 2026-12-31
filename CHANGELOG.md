@@ -37,8 +37,8 @@ changed, so a project that copied the device service is unaffected.
 
 ### Notes
 
-Checked in Chromium with a simulated board, against the previous build. Not yet run
-against a physical board.
+Checked in Chromium with a simulated board, against the previous build, and on a
+physical board.
 
 ## 2.3.1
 

@@ -60,7 +60,7 @@ PR 1 branches from `develop`. PR 2 needs PR 1.
 - [x] Live: edit and compile a program, a syntax error, a full datalog sync, and a date
       offset picked twice without compounding
 - [x] Size: total gzipped JavaScript is no larger than on `develop`
-- [ ] Owner reviews the new date input before merge
+- [x] Owner reviews the new date input before merge
 
 ### PR 2: move to Vue 3 and Vite
 
@@ -84,7 +84,7 @@ PR 1 branches from `develop`. PR 2 needs PR 1.
 
 ### Before the release to `master`
 
-- [ ] On a physical board: connect, live sensors, one motor, one servo, one relay, a datalog
+- [x] On a physical board: connect, live sensors, one motor, one servo, one relay, a datalog
       read, and a Logo download. A simulated board does not cover WebHID itself.
 - [ ] Retake `docs/screenshots/datalog.png` with real records. It shows the old date picker.
 - [ ] After the deploy: open a deep link on the live site. Alerts close at this point.
