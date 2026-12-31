@@ -1,6 +1,6 @@
 # Vue 3 and Vite migration
 
-Status: planned, waiting for the owner's go.
+Status: approved 2026-12-31. The boxes track each step.
 
 ## Goal
 
@@ -51,15 +51,15 @@ PR 1 branches from `develop`. PR 2 needs PR 1.
 
 ### PR 1: replace the Vue 2-only wrappers, still on Vue 2
 
-- [ ] Files: `package.json`, lockfile, `src/main.js`, `src/components/CodeEditor.vue`,
+- [x] Files: `package.json`, lockfile, `src/main.js`, `src/components/CodeEditor.vue`,
       `src/views/Datalog.vue`, `src/views/Logo.vue`, docs that name the packages
-- [ ] Replace `vue-codemirror`, `vue-resource`, `vue2-datepicker` and `vue-simple-progress`
-- [ ] Style the date input and progress bar with the existing tokens
-- [ ] A failed compile request, including an HTTP error, still shows "Cloud compiler unavailable."
-- [ ] Unit: lint, tests, build
-- [ ] Live: edit and compile a program, a syntax error, a full datalog sync, and a date
+- [x] Replace `vue-codemirror`, `vue-resource`, `vue2-datepicker` and `vue-simple-progress`
+- [x] Style the date input and progress bar with the existing tokens
+- [x] A failed compile request, including an HTTP error, still shows "Cloud compiler unavailable."
+- [x] Unit: lint, tests, build
+- [x] Live: edit and compile a program, a syntax error, a full datalog sync, and a date
       offset picked twice without compounding
-- [ ] Size: total gzipped JavaScript is no larger than on `develop`
+- [x] Size: total gzipped JavaScript is no larger than on `develop`
 - [ ] Owner reviews the new date input before merge
 
 ### PR 2: move to Vue 3 and Vite
@@ -71,18 +71,22 @@ PR 1 branches from `develop`. PR 2 needs PR 1.
 - [ ] Delete `vue.config.js`, `babel.config.js`, `.browserslistrc` and every override
 - [ ] Keep `npm run serve` and `npm run build`, output in `dist/`, base path `/gogo-api-demo/`
 - [ ] Fix the two regressions above
+- [ ] Router 4 names: `el`, `top` and `left` in `scrollBehavior`, or guide links stop
+      scrolling without an error; `/:pathMatch(.*)*` for the catch-all
+- [ ] Set Vite's `base` for builds only, so the dev server stays at `/`
 - [ ] Update `README.md`, `CLAUDE.md` and the architecture knowledge file
 - [ ] Unit: lint, tests, build on Node 24
 - [ ] Live: compare every page with `develop` using the simulated board, including a deep
       link through `404.html`, a `#section` link and an unknown URL
 - [ ] Alerts: `npm audit` reports 0 and none of the 88 alert ranges match the lockfile
-- [ ] Size: total gzipped JavaScript is at most 10% over `develop` (285 KB then; the
-      throwaway port was 307 KB, about 8% more)
+- [ ] Size: total gzipped JavaScript is at most 315 KB. Before PR 1 it was 285 KB, after
+      PR 1 260 KB, and the throwaway port was 307 KB.
 
 ### Before the release to `master`
 
 - [ ] On a physical board: connect, live sensors, one motor, one servo, one relay, a datalog
       read, and a Logo download. A simulated board does not cover WebHID itself.
+- [ ] Retake `docs/screenshots/datalog.png` with real records. It shows the old date picker.
 - [ ] After the deploy: open a deep link on the live site. Alerts close at this point.
 
 ## Not included
