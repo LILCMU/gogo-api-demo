@@ -1,5 +1,24 @@
 # Changelog
 
+## 3.0.1
+
+One Datalog fix and a smaller download. Nothing in `src/gogo/` changed, so a project
+that copied the device service is unaffected.
+
+### Changed
+
+- The site no longer ships Vue's template compiler, which it never used. JavaScript
+  drops from 312 KB to 278 KB gzipped.
+
+### Fixed
+
+- Reading datalog records again with a date offset set drew the chart without the
+  offset.
+
+### Notes
+
+Checked in Chromium with a simulated board, not on a physical one.
+
 ## 3.0.0
 
 Vue 3 and Vite, which clears every open security alert. Nothing in `src/gogo/`
