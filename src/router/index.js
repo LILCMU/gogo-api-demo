@@ -44,7 +44,9 @@ const router = createRouter({
 
 //? single place that sets the tab title, driven by route meta, so no view
 //? duplicates this logic
-router.afterEach((to) => {
+router.afterEach((to, from, failure) => {
+  //? clicking the current link still lands here, after Reference has set its own title
+  if (failure) return
   document.title = to.meta && to.meta.title
     ? to.meta.title + ' · GoGo API Demo'
     : 'GoGo API Demo'
