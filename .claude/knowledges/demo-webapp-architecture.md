@@ -217,35 +217,22 @@ import them directly. Only `src/gogo/` is covered — **no view logic is under a
 test**. The WebHID paths are verified by hand against a physical 7F on firmware 4.0.0,
 not by any automated test — see the hardware section in CLAUDE.md for what was covered.
 
-The toolchain is Vue CLI 5 with webpack 5, and needs no `NODE_OPTIONS` workaround.
-The `overrides` entry pinning `babel-loader` to `^8.4.1` is what makes that true:
-CLI 5.0.9 pins `babel-loader@8.2.2`, which hashes with md4 in `lib/cache.js`. webpack 5
-fixed its own md4 use, so the OpenSSL 3 failure survives the CLI upgrade and reappears
-from inside a thread-loader worker — a stack trace that names webpack, not babel-loader.
+The toolchain is Vite with Vue 3, and needs no npm `overrides`. It replaced Vue CLI 5,
+whose pinned dependencies had security alerts with no patched release.
 
-The other `overrides` entries are security floors. Vue CLI 5.0.9 is the latest release and
-holds these packages below their patched majors, so `npm audit fix` cannot reach them:
-
-- `webpack-dev-server` 5 works because `serve` already passes v5-shaped options.
-- `css-select` and `htmlparser2` are ESM-only at the patched versions and are loaded with
-  `require()`, which needs Node 20.19+ or 22.12+. Older versions fail in `build`, not `serve`.
-- npm keeps an already-locked nested copy when an override is added. Check with
-  `npm ls <package>`; if it says `invalid`, delete that entry from the lockfile and reinstall.
-
-Two sets of alerts have no patched release on this stack. `html-minifier-terser` only
-minifies our own `public/index.html` at build time. `vue` needs Vue 3; the flagged
-`parseHTML` is in the template compiler, which the runtime-only build leaves out.
+GoGoCode is still on Vue 2.7. `src/gogo/` copies across unchanged, but a view needs edits:
+Vue 2 rejects a `:key` on `<template v-for>`, and Vue 3 requires it there.
 
 Do not add `"type": "module"` to `package.json` to silence the test runner's warning —
-it would switch `vue.config.js` and `babel.config.js` to ESM and break the build.
+it would switch `.eslintrc.js` to ESM and break lint.
 
 To exercise populated UI without a board, commit fake state through the store in the
 browser console: `SET_CONNECTED`, `SET_REPORT`, `SET_REPORT_RAW`, `SET_RESPONSE`. This
 is the only way to reach the connected views in this environment.
 
-**gh-pages coupling:** history-mode router, `publicPath: '/gogo-api-demo/'` in
-production, and the spa-github-pages redirect pair in `public/404.html` and
-`public/index.html` are one mechanism. Changing any one breaks deep links.
+**gh-pages coupling:** history-mode router, `base: '/gogo-api-demo/'` in the production
+build, and the spa-github-pages redirect pair in `public/404.html` and `index.html` are
+one mechanism. Changing any one breaks deep links.
 
 ## Mistakes worth not repeating
 
@@ -259,11 +246,6 @@ each new page receives.
 **Fixing one bug can introduce its neighbour.** The `connect()` length-guard defect was
 created by an earlier fix that replaced the device-selection fallback and left the
 guard above it untouched.
-
-**Vue 2's array-index reactivity caveat does not apply to `v-model`.** `v-model` bound
-to a member expression compiles to `$set(arr, i, value)`, which is reactive. The caveat
-is about imperative `this.arr[i] = x`. Verify against `vue/compiler-sfc` before
-"fixing" this.
 
 **A Vuex action receives `context` first, payload second.** Writing
 `connect({ prompt })` instead of `connect(context, { prompt })` silently destructures

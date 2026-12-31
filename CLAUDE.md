@@ -93,7 +93,7 @@ npm run lint       # eslint over src/, .js/.mjs/.vue
 
 "Verify" here means `npm test` and `npm run lint`, plus `npm run serve` and a browser for anything view-facing — or at minimum a build, which does catch syntax and import errors.
 
-No `NODE_OPTIONS` workaround is needed on modern Node. The `overrides` entry pinning `babel-loader` to `^8.4.1` is load-bearing: Vue CLI 5.0.9 pins `babel-loader@8.2.2`, whose `lib/cache.js` hashes with md4, which OpenSSL 3 removed — dropping the override reinstates `ERR_OSSL_EVP_UNSUPPORTED` at build time. The other `overrides` entries are security floors for packages Vue CLI 5 holds back; see the knowledge file before dropping one.
+Vite builds the app and `vite.config.mjs` is its only config. ESLint config stays CommonJS, so do not add `"type": "module"` to `package.json`.
 
 WebHID requires Chromium (Chrome/Edge), a secure context, and a user gesture for `requestDevice()`. Nothing device-facing can be exercised without a physical GoGo Board.
 
@@ -103,7 +103,7 @@ WebHID requires Chromium (Chrome/Edge), a secure context, and a user gesture for
 
 ## Architecture
 
-Vue 2 SPA (Options API, Vue CLI 5, Vuex, vue-router) that talks to a GoGo Board over **WebHID** directly from the browser, split into a framework-free device service (`src/gogo/`) and six pages (`src/views/`).
+Vue 3 SPA (Options API, Vite, Vuex, vue-router) that talks to a GoGo Board over **WebHID** directly from the browser, split into a framework-free device service (`src/gogo/`) and six pages (`src/views/`).
 
 **`src/gogo/` — the device service.** No Vue import, no dependency on this app's store or components; it is meant to be copied into another project wholesale.
 
@@ -146,7 +146,7 @@ Records are on the 7.x 10-byte format, parsed via `DataView`. There is no channe
 
 ## gh-pages coupling
 
-History-mode router + `publicPath: '/gogo-api-demo/'` in production (`vue.config.js`) + the spa-github-pages redirect pair (`public/404.html` and the inline script in `public/index.html`) are one mechanism. Changing any one of the three breaks deep-link routing on GitHub Pages.
+History-mode router + `base: '/gogo-api-demo/'` in the production build (`vite.config.mjs`) + the spa-github-pages redirect pair (`public/404.html` and the inline script in `index.html`) are one mechanism. Changing any one of the three breaks deep-link routing on GitHub Pages.
 
 ## Branching
 
