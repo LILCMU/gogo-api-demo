@@ -224,6 +224,19 @@ CLI 5.0.9 pins `babel-loader@8.2.2`, which hashes with md4 in `lib/cache.js`. we
 fixed its own md4 use, so the OpenSSL 3 failure survives the CLI upgrade and reappears
 from inside a thread-loader worker — a stack trace that names webpack, not babel-loader.
 
+The other `overrides` entries are security floors. Vue CLI 5.0.9 is the latest release and
+holds these packages below their patched majors, so `npm audit fix` cannot reach them:
+
+- `webpack-dev-server` 5 works because `serve` already passes v5-shaped options.
+- `css-select` and `htmlparser2` are ESM-only at the patched versions and are loaded with
+  `require()`, which is why Node 20.19 is the minimum.
+- npm keeps an already-locked nested copy when an override is added. Check with
+  `npm ls <package>`; if it says `invalid`, delete that entry from the lockfile and reinstall.
+
+Two sets of alerts have no patched release on this stack. `html-minifier-terser` only
+minifies our own `public/index.html` at build time. `vue` needs Vue 3; the flagged
+`parseHTML` is in the template compiler, which the runtime-only build leaves out.
+
 Do not add `"type": "module"` to `package.json` to silence the test runner's warning —
 it would switch `vue.config.js` and `babel.config.js` to ESM and break the build.
 
