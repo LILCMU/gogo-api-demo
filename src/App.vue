@@ -455,7 +455,7 @@ input[type="range"]:disabled::-moz-range-track { background: var(--inactive-cont
 input[type="range"]:disabled::-moz-range-thumb { background: var(--inactive-control); }
 
 @media (prefers-reduced-motion: reduce) {
-  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  *, ::-webkit-progress-value { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
 
 @media (max-width: 940px) {

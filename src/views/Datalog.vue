@@ -48,6 +48,7 @@
         class="field__input datapicker__input"
         type="datetime-local"
         step="1"
+        max="9999-12-31T23:59:59"
         v-model="dateTimeOffset"
         aria-describedby="datalog-date-offset-help"
         @change="onSelectedDate()"
